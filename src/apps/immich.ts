@@ -14,7 +14,7 @@ const app: ComposeSpecification = {}
 
 app.services = {}
 app.services['immich-server'] = {
-  // renovate: datasource=docker depName=ghcr.io/immich-app/immich-server
+  // renovate: datasource=github-releases depName=ghcr.io/immich-app/immich-server packageName=immich-app/immich
   image: 'ghcr.io/immich-app/immich-server:v3.4.0',
   environment: {
     ...COMMON_ENV,
@@ -28,7 +28,7 @@ await ingress(app.services['immich-server'], {
 })
 
 app.services['immich-machine-learning'] = {
-  // renovate: datasource=docker depName=ghcr.io/immich-app/immich-machine-learning
+  // renovate: datasource=github-releases depName=ghcr.io/immich-app/immich-machine-learning packageName=immich-app/immich
   image: 'ghcr.io/immich-app/immich-machine-learning:v3.4.0',
   environment: {
     ...COMMON_ENV,

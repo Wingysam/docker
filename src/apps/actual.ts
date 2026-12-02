@@ -6,7 +6,7 @@ const app: ComposeSpecification = {}
 
 app.services = {}
 app.services.app = {
-  // renovate: datasource=docker depName=ghcr.io/actualbudget/actual-server
+  // renovate: datasource=github-releases depName=ghcr.io/actualbudget/actual-server packageName=actualbudget/actual extractVersion=^v(?<version>.+)$
   image: 'ghcr.io/actualbudget/actual-server:26.8.1-alpine',
   volumes: ['/nomad-ssd/actual:/data'],
 }

@@ -7,20 +7,32 @@
   "customManagers": [
     {
       "customType": "regex",
+      "description": "Docker images versioned by their registry tags",
       "managerFilePatterns": ["/^src/apps/.*\\.ts$/"],
       "matchStrings": [
-        "// renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s*\\n\\s*image:\\s*['`][^:'`\\s]+(?:\\/[^:'`\\s]+)*:(?<currentValue>[^@'`\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?['`]"
+        "// renovate: datasource=(?<datasource>docker) depName=(?<depName>\\S+)\\s*\\n\\s*image:\\s*['`][^:'`\\s]+(?:\\/[^:'`\\s]+)*:(?<currentValue>[^@'`\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?['`]"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Docker images versioned by upstream releases; any tag suffix (e.g. -alpine) is kept",
+      "managerFilePatterns": ["/^src/apps/.*\\.ts$/"],
+      "matchStrings": [
+        "// renovate: datasource=(?<datasource>github-releases|forgejo-releases) depName=(?<depName>\\S+) packageName=(?<packageName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?\\s*\\n\\s*image:\\s*['`][^:'`\\s]+(?:\\/[^:'`\\s]+)*:(?<currentValue>[^-@'`\\s]+)[^'`\\s]*['`]"
       ]
     }
   ],
   "packageRules": [
     {
       "matchManagers": ["custom.regex"],
-      "matchDatasources": ["docker"],
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
       "platformAutomerge": false,
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "matchPackageNames": ["immich-app/immich"],
+      "groupName": "immich"
     }
   ]
 }
