@@ -7,7 +7,7 @@ const app: ComposeSpecification = {}
 app.services = {}
 app.services.forgejo = {
   // renovate: datasource=forgejo-releases depName=codeberg.org/forgejo/forgejo packageName=forgejo/forgejo registryUrl=https://codeberg.org extractVersion=^v(?<version>.+)$
-  image: 'codeberg.org/forgejo/forgejo:16.0.7',
+  image: 'codeberg.org/forgejo/forgejo:17.0.2',
   environment: {
     TZ: 'America/New_York',
     USER_UID: '1000',
