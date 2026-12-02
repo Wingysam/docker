@@ -6,6 +6,7 @@ const app: ComposeSpecification = {}
 
 app.services = {}
 app.services.forgejo = {
+  // renovate: datasource=docker depName=codeberg.org/forgejo/forgejo
   image: 'codeberg.org/forgejo/forgejo:16.0.3',
   environment: {
     TZ: 'America/New_York',

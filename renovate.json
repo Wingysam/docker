@@ -1,11 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
-  "enabledManagers": ["regex"],
+  "enabledManagers": ["custom.regex"],
   "prCreation": "immediate",
-  "regexManagers": [
+  "platformCommit": "disabled",
+  "customManagers": [
     {
-      "fileMatch": ["^src/apps/.*\\.ts$"],
+      "customType": "regex",
+      "managerFilePatterns": ["/^src/apps/.*\\.ts$/"],
       "matchStrings": [
         "// renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s*\\n\\s*image:\\s*['`][^:'`\\s]+(?:\\/[^:'`\\s]+)*:(?<currentValue>[^@'`\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?['`]"
       ]
@@ -13,11 +15,11 @@
   ],
   "packageRules": [
     {
-      "matchManagers": ["regex"],
+      "matchManagers": ["custom.regex"],
       "matchDatasources": ["docker"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "automerge": true,
-      "platformAutomerge": true,
+      "platformAutomerge": false,
       "minimumReleaseAge": "7 days"
     }
   ]
