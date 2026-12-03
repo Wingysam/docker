@@ -7,7 +7,7 @@ const app: ComposeSpecification = {}
 app.services = {}
 app.services.app = {
   // renovate: datasource=github-releases depName=ghcr.io/triliumnext/trilium packageName=TriliumNext/Trilium
-  image: 'ghcr.io/triliumnext/trilium:v0.102.1',
+  image: 'ghcr.io/triliumnext/trilium:v0.107.0',
   environment: {
     NODE_PATH:
       '/home/node/trilium-data/npm/node_modules:/home/node/trilium-data/npm/custom_modules',
