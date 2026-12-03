@@ -47,7 +47,7 @@ app.services.runner = {
 
 app.services['runner-docker'] = {
   // renovate: datasource=docker depName=docker
-  image: 'docker:28-dind',
+  image: 'docker:29-dind',
   privileged: true,
   environment: { DOCKER_TLS_CERTDIR: '' },
   command: ['dockerd', '-H', 'tcp://0.0.0.0:2375', '--tls=false'],
